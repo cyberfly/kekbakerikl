@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kek & Bakeri Kuala Lumpur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fef2f2',
+                            100: '#ffe1e1',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c', // Deep Red
+                            800: '#991b1b',
+                            900: '#7f1d1d',
+                        },
+                        cream: '#fffdf5',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Alpine Plugins -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+    <!-- Alpine Core -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="antialiased bg-cream text-stone-800" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Header -->
+    <header 
+        class="fixed w-full top-0 z-50 transition-all duration-300 transform"
+        x-data="{ scrolled: false }"
+        @scroll.window="scrolled = (window.pageYOffset > 20)"
+        :class="scrolled ? 'bg-white/90 backdrop-blur-md shadow-md py-3' : 'bg-transparent py-5'"
+    >
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tight text-brand-700 flex items-center gap-2">
+                <span class="text-3xl">🍰</span> Kek & Bakeri KL
+            </h1>
+            
+            <!-- Desktop Nav / CTA -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="#produk" class="font-medium hover:text-brand-600 transition-colors">Produk</a>
+                <a href="#kenapa-kami" class="font-medium hover:text-brand-600 transition-colors">Kenapa Kami</a>
+                <a href="https://wa.me/6012393945" class="bg-brand-600 text-white px-6 py-2.5 rounded-full font-semibold shadow-lg shadow-brand-600/30 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-0.5 transition-all duration-300">
+                    Tempah Sekarang
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-stone-800 focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div 
+            x-show="mobileMenuOpen" 
+            @click.away="mobileMenuOpen = false"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 -translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            class="md:hidden absolute top-full left-0 w-full bg-white shadow-lg border-t border-stone-100 flex flex-col p-4 gap-4"
+        >
+            <a href="#produk" @click="mobileMenuOpen = false" class="text-lg font-medium text-center">Produk</a>
+            <a href="#kenapa-kami" @click="mobileMenuOpen = false" class="text-lg font-medium text-center">Kenapa Kami</a>
+            <a href="https://wa.me/6012393945" class="bg-brand-600 text-white text-center py-3 rounded-xl font-bold shadow-md">
+                Tempah Sekarang
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="bakery-hero.png" alt="Bakeri Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-cream"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center" 
+             x-data 
+             x-intersect="$el.classList.add('opacity-100', 'translate-y-0')" 
+             class="opacity-0 translate-y-10 transition-all duration-1000 ease-out">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand-100/20 border border-white/30 text-white text-sm font-semibold tracking-wide uppercase mb-4 backdrop-blur-sm">
+                Segar Dari Oven
+            </span>
+            <h2 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-md">
+                Kek & Bakeri Segar <br class="hidden md:block" /> Untuk Setiap <span class="text-brand-100 bg-brand-600/20 px-2 rounded-lg backdrop-blur-sm">Detik Istimewa</span> 🍰
+            </h2>
+            <p class="text-lg md:text-2xl text-stone-100 mb-10 max-w-2xl mx-auto font-light drop-shadow-sm leading-relaxed">
+                Kami menyediakan pelbagai kek dan bakeri homemade, dibuat segar setiap hari di Kuala Lumpur.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://wa.me/6012393945" class="group relative inline-flex items-center justify-center px-8 py-4 bg-brand-600 text-white text-lg font-bold rounded-full overflow-hidden shadow-xl shadow-brand-900/30 transition-all hover:bg-brand-700 hover:scale-105 hover:shadow-2xl hover:shadow-brand-900/50">
+                    <span class="mr-2">WhatsApp 012-393 945</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+                <a href="#produk" class="inline-flex items-center justify-center px-8 py-4 bg-white/10 backdrop-blur-md text-white border-2 border-white/50 text-lg font-bold rounded-full hover:bg-white hover:text-brand-800 transition-all hover:scale-105">
+                    Lihat Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="produk" class="py-24 bg-cream relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl md:text-4xl font-bold text-stone-800 mb-4">Produk Kami</h3>
+                <div class="w-16 h-1 bg-brand-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-stone-600 max-w-xl mx-auto">Pilihan terbaik untuk setiap citarasa, dari yang manis hingga yang rangup.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                <!-- Card 1 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-xl shadow-stone-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-stone-100">
+                    <div class="w-16 h-16 bg-brand-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        🎂
+                    </div>
+                    <h4 class="text-2xl font-bold text-stone-800 mb-3 group-hover:text-brand-600 transition-colors">Kek Celebration</h4>
+                    <p class="text-stone-600 leading-relaxed">
+                        Kek birthday, kek custom design, mini cake & cupcake untuk memeriahkan majlis anda.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-xl shadow-stone-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-stone-100">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        🥐
+                    </div>
+                    <h4 class="text-2xl font-bold text-stone-800 mb-3 group-hover:text-brand-600 transition-colors">Bakeri Harian</h4>
+                    <p class="text-stone-600 leading-relaxed">
+                        Roti manis, brownies, cookies rangup dan pelbagai pastri pilihan yang segar setiap pagi.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-xl shadow-stone-200/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-stone-100">
+                    <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                        🎁
+                    </div>
+                    <h4 class="text-2xl font-bold text-stone-800 mb-3 group-hover:text-brand-600 transition-colors">Tempahan Khas</h4>
+                    <p class="text-stone-600 leading-relaxed">
+                        Sesuai untuk majlis keluarga, mesyuarat pejabat, doorgift dan hadiah korporat.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us & How to Order Split Section -->
+    <section id="kenapa-kami" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16">
+                
+                <!-- Kenapa Pilih Kami -->
+                <div class="flex-1" x-data x-intersect="$el.classList.add('opacity-100', 'translate-x-0')" class="opacity-0 -translate-x-10 transition-all duration-1000">
+                    <h3 class="text-3xl font-bold text-stone-800 mb-8 flex items-center gap-3">
+                        <span class="w-10 h-10 bg-brand-600 text-white rounded-lg flex items-center justify-center text-xl">✓</span>
+                        Kenapa Pilih Kami?
+                    </h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-stone-50 transition-colors">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg text-stone-800">Dibuat Segar</h5>
+                                <p class="text-stone-600 text-sm mt-1">Kami hanya membakar selepas tempahan diterima untuk kesegaran maksimum.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-stone-50 transition-colors">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg text-stone-800">Resepi Premium</h5>
+                                <p class="text-stone-600 text-sm mt-1">Rasa yang seimbang, tidak terlalu manis, menggunakan bahan berkualiti tinggi.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-stone-50 transition-colors">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg text-stone-800">Homemade Quality</h5>
+                                <p class="text-stone-600 text-sm mt-1">Kualiti dijaga rapi, setiap produk adalah air tangan penuh kasih sayang.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4 p-4 rounded-xl hover:bg-stone-50 transition-colors">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg text-stone-800">Tempahan Mudah</h5>
+                                <p class="text-stone-600 text-sm mt-1">Hanya satu klik WhatsApp untuk menempah juadah kegemaran anda.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cara Tempahan -->
+                <div class="flex-1 bg-brand-50 rounded-3xl p-8 lg:p-12 border border-brand-100" 
+                     x-data x-intersect="$el.classList.add('opacity-100', 'translate-x-0')" 
+                     class="opacity-0 translate-x-10 transition-all duration-1000 delay-300">
+                    <h3 class="text-3xl font-bold text-stone-800 mb-8">Cara Tempahan</h3>
+                    <div class="relative">
+                        <!-- Connecting Line -->
+                        <div class="absolute left-4 top-4 bottom-4 w-0.5 bg-brand-200"></div>
+                        
+                        <div class="space-y-8">
+                            <div class="relative flex gap-6 items-start">
+                                <div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-brand-200">1</div>
+                                <div>
+                                    <h6 class="text-xl font-bold text-stone-800">Pilih Produk</h6>
+                                    <p class="text-stone-600 mt-1">Lihat menu kami dan pilih kek atau bakeri yang anda mahu.</p>
+                                </div>
+                            </div>
+                            <div class="relative flex gap-6 items-start">
+                                <div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-brand-200">2</div>
+                                <div>
+                                    <h6 class="text-xl font-bold text-stone-800">Info Tempahan</h6>
+                                    <p class="text-stone-600 mt-1">Nyatakan tarikh, masa, dan kuantiti yang diperlukan.</p>
+                                </div>
+                            </div>
+                            <div class="relative flex gap-6 items-start">
+                                <div class="w-8 h-8 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-brand-200">3</div>
+                                <div>
+                                    <h6 class="text-xl font-bold text-stone-800">WhatsApp Kami</h6>
+                                    <p class="text-stone-600 mt-1">Hubungi kami terus untuk semakan slot & harga.</p>
+                                </div>
+                            </div>
+                            <div class="relative flex gap-6 items-start">
+                                <div class="w-8 h-8 rounded-full bg-green-500 text-white flex items-center justify-center font-bold z-10 shrink-0 shadow-lg shadow-green-200">4</div>
+                                <div>
+                                    <h6 class="text-xl font-bold text-stone-800">Bayar & Sahkan</h6>
+                                    <p class="text-stone-600 mt-1">Buat bayaran deposit dan tempahan anda disahkan!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="py-24 bg-stone-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h3 class="text-4xl font-bold mb-6">Sedia untuk Menempah?</h3>
+            <p class="text-stone-400 text-xl mb-12 max-w-2xl mx-auto">
+                Lokasi kami di 📍 <span class="text-white font-semibold">Kuala Lumpur</span>. Kami sedia menerima tempahan anda bila-bila masa.
+            </p>
+            
+            <div class="bg-white/10 backdrop-blur-md border border-white/10 p-8 rounded-3xl max-w-lg mx-auto transform hover:scale-105 transition-all duration-300">
+                <p class="text-stone-300 mb-2 uppercase tracking-widest text-sm font-semibold">Hubungi Kami</p>
+                <div class="text-4xl md:text-5xl font-mono font-bold text-white mb-6">012-393 945</div>
+                <a href="https://wa.me/6012393945" class="inline-flex items-center justify-center w-full px-8 py-4 bg-green-500 text-white text-lg font-bold rounded-xl shadow-lg shadow-green-900/50 hover:bg-green-600 transition-all gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    Terus WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 border-t border-stone-800 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">Kek & Bakeri KL</h2>
+            <div class="flex justify-center gap-6 mb-8">
+                <!-- Social Placeholders -->
+                <a href="#" class="w-10 h-10 rounded-full bg-stone-800 text-stone-400 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">FB</a>
+                <a href="#" class="w-10 h-10 rounded-full bg-stone-800 text-stone-400 flex items-center justify-center hover:bg-brand-600 hover:text-white transition-all">IG</a>
+            </div>
+            <p class="text-stone-500 text-sm">© 2025 Kek & Bakeri KL. Semua Hak Terpelihara.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
